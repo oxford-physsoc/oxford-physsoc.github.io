@@ -2,6 +2,7 @@
 import App from "@/components/App.vue";
 
 import BackgroundImage from "@/assets/backgrounds/background-home.png";
+import LogoTransparent from "@/assets/logo_transparent.png";
 
 import ClockGraphic from "./ClockGraphic.vue";
 import PeopleGraphic from "./PeopleGraphic.vue";
@@ -26,7 +27,10 @@ window.addEventListener("resize", () => {
 	>
 		<template #first-slot>
 			<div class="c-display-card-content">
-				<h1>Ad Astra<br>Per Aspera</h1>
+				<img
+					id="LOGO_IMG"
+					:src="LogoTransparent"
+				>
 				<div class="c-pages-button-list">
 					<a
 						class="button"
@@ -105,6 +109,23 @@ window.addEventListener("resize", () => {
 
 .button {
 	text-decoration: none;
+}
+
+#LOGO_IMG {
+	width: 40vw;
+	margin: 50px;
+	max-width: 60vh;
+	filter: drop-shadow(0 0 10px black);
+	animation: linear infinite rotate 30s;
+}
+
+@keyframes rotate {
+	0% {
+		transform: rotate(0);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
 }
 
 @media screen and (max-width: 750px) {

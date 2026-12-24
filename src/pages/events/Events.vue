@@ -91,6 +91,8 @@ function selectEvent(event: EventEntry) {
 			Talks are our main event. They are hosted every Thursday (usually) in the Martin Wood Lecture Theatre in Clarendon Laboratory. They are free for everyone to join, member or non-member!
 			<br>
 			Talks are a great opportunity to be acquainted with topics of current research, as well as to get to know our professors more. This year we will be hosting several panel talks, so stay tuned!
+			<br>
+			<span><br>If you miss a talk, do not fret; Talks are uploaded onto our <a href="https://www.youtube.com/@OxfordUniversityPhysicsSociety" target="_blank">YouTube channel</a> (subject to approval from the speaker)!</span>
 		</div>
 	</App>
 </template>

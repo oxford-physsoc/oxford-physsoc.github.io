@@ -181,7 +181,10 @@ const currentUrl = location.pathname;
 			v-for="page in Pages"
 			:key="page.name"
 			:href="page.url"
-			class="c-mobile-tab-button"
+			:class="{
+				'c-desktop-tab-button': true,
+				'c-desktop-tab-button--current': page.url == currentUrl
+			}"
 		>{{ page.name }}</a>
 	</div>
 </template>
@@ -345,25 +348,32 @@ button {
 	filter: brightness(0.3);
 }
 
-.c-mobile-tab-button {
+.c-mobile-tab-button, .c-desktop-tab-button {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	width: 90%;
 	height: 50px;
 	padding: 0 10px;
-	border-bottom: 1px solid var(--colour-text);
+	border: solid var(--colour-text);
+	border-width: 0 0 1px;
+	margin-top: -1px;
 	text-decoration: none;
-	transition: color 0.1s, background-color 0.1s, width 0.1s;
+	transition: all 0.1s;
 }
 
-.c-mobile-tab-button:hover {
+.c-desktop-tab-button {
+	margin-left: 5%;
+}
+
+.c-mobile-tab-button:hover, .c-desktop-tab-button:hover {
 	background-color: var(--colour-text);
 	color: var(--colour-background);
 	width: 100%;
+	margin-left: 0;
 }
 
-.c-mobile-tab-button--current {
+.c-mobile-tab-button--current, .c-desktop-tab-button--current {
 	text-decoration: underline;
 }
 

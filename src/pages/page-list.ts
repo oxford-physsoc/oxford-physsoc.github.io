@@ -8,6 +8,10 @@ export const Pages = [{
 	name: "Home"
 },
 {
+	url: "/join/",
+	name: "Join us!"
+},
+{
 	url: "/events/",
 	name: "Events"
 },
@@ -20,6 +24,6 @@ export const Pages = [{
 	name: "Sponsors"
 },
 {
-	url: "/join/",
-	name: "Join us!"
+	url: "/archive/",
+	name: "Archive"
 }] as const;

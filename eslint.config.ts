@@ -185,7 +185,7 @@ export default defineConfig([
 			"js/recommended",
 			tseslint.configs.strict,
 			tseslint.configs.stylistic,
-			pluginVue.configs["flat/essential"]
+			pluginVue.configs["flat/recommended"]
 		],
 		languageOptions: {
 			globals: globals.browser,

@@ -1,15 +1,23 @@
 <script setup lang="ts">
-const props = defineProps<{ img: string }>();
+const props = defineProps<{
+	img: string,
+	link: string,
+}>();
 </script>
 
 <template>
-	<div class="c-sponsor-square">
-		<img
-			width="150"
-			:src="props.img"
-		>
-		<p><slot /></p>
-	</div>
+	<a
+		:href="props.link"
+		target="_blank"
+	>
+		<div class="c-sponsor-square">
+			<img
+				width="150"
+				:src="props.img"
+			>
+			<p><slot /></p>
+		</div>
+	</a>
 </template>
 
 <style scoped>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import EventDisplay from "@/pages/events/EventDisplay.vue";
 
-import { EventEntry } from "@/pages/events/term-card";
-import { MT26TermCard } from "./MT26termcard";
+import { EventEntry } from "@/pages/events/term-card.ts";
+import { MT26TermCard } from "./MT26termcard.ts";
 
 import { useTemplateRef, ref } from "vue";
 
@@ -14,9 +14,7 @@ function selectEvent(event: EventEntry) {
 	requestAnimationFrame(() => {
 		if (!eventDisplayElement.value) return;
 		const Y = Math.min(
-			// eslint-disable-next-line @typescript-eslint/restrict-plus-operands, @typescript-eslint/no-unsafe-argument
 			eventDisplayElement.value.scrollHeight + eventDisplayElement.value.offsetTop,
-			// eslint-disable-next-line @typescript-eslint/restrict-plus-operands, @typescript-eslint/no-unsafe-argument
 			eventDisplayElement.value.offsetTop + window.innerHeight - 100
 		);
 		window.scrollTo(0, Y - window.innerHeight + 30);

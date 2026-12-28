@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 export interface EventEntry {
 	name: string,
 	dateAndTime: string,

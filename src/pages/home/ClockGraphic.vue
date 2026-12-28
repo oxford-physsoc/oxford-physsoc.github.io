@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 
-let intervalId: NodeJS.Timeout;
+let intervalId: ReturnType<typeof setTimeout>;
 
 const time = ref(0);
 onMounted(() => {

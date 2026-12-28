@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import App from "@/components/App.vue";
+import Heading from "@/components/Heading.vue";
 
 import CommitteeGroupPhoto from "@/assets/backgrounds/background-about.png";
 
@@ -9,46 +9,47 @@ import Constitution from "@/assets/documents/standard-constitution-2016-17.pdf";
 </script>
 
 <template>
-	<App
-		:background-properties="{
-			backgroundImg: CommitteeGroupPhoto,
-			height: '20vw',
+	<Heading
+		:style="{
+			backgroundImage: `url('${CommitteeGroupPhoto}')`,
+			backgroundSize: 'auto 100%',
+			backgroundRepeat: 'no-repeat',
+			backgroundColor: '#53483a',
+			minHeight: '40vh',
 		}"
 	>
-		<template #first-slot>
-			<h1>Committee</h1>
-		</template>
-		<div class="c-committee-list c-content-card">
-			<template v-for="(infos, role) in CommitteeList">
-				<div
-					v-for="info in (infos instanceof Array ? infos : [infos])"
-					:key="'committee-list-entry-' + role + info.name"
-					class="c-committee-list__entry"
+		<h1>Committee</h1>
+	</Heading>
+	<div class="c-committee-list c-content-card">
+		<template v-for="(infos, role) in CommitteeList">
+			<div
+				v-for="info in (infos instanceof Array ? infos : [infos])"
+				:key="'committee-list-entry-' + role + info.name"
+				class="c-committee-list__entry"
+			>
+				<img
+					width="200"
+					:src="info.image"
 				>
-					<img
-						width="200"
-						:src="info.image"
-					>
-					<h3>{{ info.name }}</h3>
-					<h4>{{ role }}</h4>
-				</div>
-			</template>
-		</div>
-		<div class="c-constitution-card c-content-card">
-			<h1>Constitution</h1>
-			<span>
-				We are governed as a society registered with the University of Oxford. You can view our constitution below.
-				<br>
-				<br>
-			</span>
+				<h3>{{ info.name }}</h3>
+				<h4>{{ role }}</h4>
+			</div>
+		</template>
+	</div>
+	<div class="c-constitution-card c-content-card">
+		<h1>Constitution</h1>
+		<span>
+			We are governed as a society registered with the University of Oxford. You can view our constitution below.
+			<br>
+			<br>
+		</span>
 
-			<iframe
-				:src="Constitution"
-				width="100%"
-				height="600"
-			/>
-		</div>
-	</App>
+		<iframe
+			:src="Constitution"
+			width="100%"
+			height="600"
+		/>
+	</div>
 </template>
 
 <style scoped>

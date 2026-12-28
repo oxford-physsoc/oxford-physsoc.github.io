@@ -38,8 +38,6 @@ addEventListener("resize", () => {
 	maxLogoSize.value = Math.max(Math.min(innerWidth / 12, 60), 40);
 	if (innerWidth > 680) showMobileTabList.value = false;
 });
-
-const currentUrl = location.pathname;
 </script>
 
 <template>
@@ -123,15 +121,17 @@ const currentUrl = location.pathname;
 			</div>
 		</div>
 		<div class="c-mobile-tab-buttons">
-			<a
+			<RouterLink
 				v-for="page in Pages"
 				:key="page.name"
-				:href="page.url"
+				:to="page.url"
 				:class="{
 					'c-mobile-tab-button': true,
-					'c-mobile-tab-button--current': page.url == currentUrl
+					'c-mobile-tab-button--current': page.url == $route.fullPath
 				}"
-			>{{ page.name }}</a>
+			>
+				{{ page.name }}
+			</RouterLink>
 
 			<div class="c-mobile-social-buttons">
 				<a
@@ -177,15 +177,17 @@ const currentUrl = location.pathname;
 		v-if="!props.hidden"
 		class="c-desktop-tab-list"
 	>
-		<a
+		<RouterLink
 			v-for="page in Pages"
 			:key="page.name"
-			:href="page.url"
+			:to="page.url"
 			:class="{
 				'c-desktop-tab-button': true,
-				'c-desktop-tab-button--current': page.url == currentUrl
+				'c-desktop-tab-button--current': page.url == $route.fullPath
 			}"
-		>{{ page.name }}</a>
+		>
+			{{ page.name }}
+		</RouterLink>
 	</div>
 </template>
 

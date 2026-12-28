@@ -94,8 +94,23 @@ button:hover, input[type="submit"]:hover, .button:hover {
 	font-size: 3.6em;
 }
 
+.c-content-card--img {
+	padding: 0 10vw;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	width: 100vw;
+	border-left: var(--sidebar-width) solid transparent;
+	font-size: 20px;
+	background-size: cover;
+	background-position: center;
+	padding-bottom: 70px;
+	position: relative;
+	background-origin: padding-box;
+}
+
 @media screen and (max-width: 750px) {
-	h1 {
+	h1, .c-content-card h1 {
 		font-size: 3em;
 	}
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import App from "@/components/App.vue";
+import Heading from "@/components/Heading.vue";
 
 import BackgroundImage from "@/assets/backgrounds/background-home.png";
 import LogoTransparent from "@/assets/logo_transparent.png";
@@ -16,60 +16,56 @@ window.addEventListener("resize", () => {
 </script>
 
 <template>
-	<App
-		:background-properties="{
-			'backgroundImg': BackgroundImage,
-			'height': height,
-			'style': {
-				'background-position': 'bottom'
-			}
+	<Heading
+		:style="{
+			backgroundImage: `url('${BackgroundImage}')`,
+			minHeight: height,
+			backgroundPosition: 'bottom'
 		}"
 	>
-		<template #first-slot>
-			<div class="c-display-card-content">
-				<img
-					id="LOGO_IMG"
-					:src="LogoTransparent"
+		<div class="c-display-card-content">
+			<img
+				id="LOGO_IMG"
+				:src="LogoTransparent"
+			>
+			<div class="c-pages-button-list">
+				<a
+					class="button"
+					href="/join/"
 				>
-				<div class="c-pages-button-list">
-					<a
-						class="button"
-						href="/join/"
-					>
-						Join us!
-					</a>
-					<a
-						class="button"
-						href="/events/"
-					>
-						Events
-					</a>
-					<a
-						class="button"
-						href="https://www.redbubble.com/people/oxford-physsoc/shop"
-						target="_blank"
-					>
-						Merch
-					</a>
-				</div>
-			</div>
-		</template>
-		<div class="c-content-card">
-			<span>
-				Ever since our founding over 90 years ago, we have been committed to serving the
-				Physics community in Oxford. We are focused on broadening our members' Physics
-				education and promoting career opportunities, and we provide a strong sense of
-				community to Physicists as well as other STEM students. For more information
-				about our events, please see the <a href="/events">Events Tab</a>.
-			</span>
-			<br>
-			<br>
-			<div class="c-container-infographics">
-				<ClockGraphic />
-				<PeopleGraphic />
+					Join us!
+				</a>
+				<a
+					class="button"
+					href="/events/"
+				>
+					Events
+				</a>
+				<a
+					class="button"
+					href="https://www.redbubble.com/people/oxford-physsoc/shop"
+					target="_blank"
+				>
+					Merch
+				</a>
 			</div>
 		</div>
-	</App>
+	</Heading>
+	<div class="c-content-card">
+		<span>
+			Ever since our founding over 90 years ago, we have been committed to serving the
+			Physics community in Oxford. We are focused on broadening our members' Physics
+			education and promoting career opportunities, and we provide a strong sense of
+			community to Physicists as well as other STEM students. For more information
+			about our events, please see the <a href="/events">Events Tab</a>.
+		</span>
+		<br>
+		<br>
+		<div class="c-container-infographics">
+			<ClockGraphic />
+			<PeopleGraphic />
+		</div>
+	</div>
 </template>
 
 <style scoped>

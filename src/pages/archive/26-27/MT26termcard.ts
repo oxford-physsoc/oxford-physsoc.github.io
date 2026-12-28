@@ -1,4 +1,5 @@
-import { EventEntry } from "@/pages/events/term-card";
+/* eslint-disable max-len */
+import { EventEntry } from "@/pages/events/term-card.ts";
 
 export const MT26TermCard: Record<string, EventEntry[]> = {
 	1: [{

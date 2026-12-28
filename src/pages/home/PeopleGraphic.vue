@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 
-let interval1Id: NodeJS.Timeout, interval2Id: NodeJS.Timeout;
+let interval1Id: ReturnType<typeof setTimeout>, interval2Id: ReturnType<typeof setTimeout>;
 
 interface Face {
 	x: number,

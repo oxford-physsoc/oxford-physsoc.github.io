@@ -8,5 +8,6 @@ export const routes = [
 		name: x.name,
 		component: x.pageBody,
 	})),
+	{ path: "/404/", name: "NotFoundPlaceholder", component: NotFound },
 	{ path: "/:pathMatch(.*)*", name: "NotFound", component: NotFound },
 ];

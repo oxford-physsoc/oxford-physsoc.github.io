@@ -7,15 +7,20 @@ import LogoTransparent from "@/assets/logo_transparent.png";
 import ClockGraphic from "./ClockGraphic.vue";
 import PeopleGraphic from "./PeopleGraphic.vue";
 
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 
 const height = ref("0px");
+function updateHeight() {
+	height.value = `${Math.min(window.innerHeight, window.innerWidth * 0.5625)}px`;
+}
 
 onMounted(() => {
-	height.value = `${Math.min(window.innerHeight, window.innerWidth * 0.5625)}px`;
-	addEventListener("resize", () => {
-		height.value = `${Math.min(window.innerHeight, window.innerWidth * 0.5625)}px`;
-	});
+	updateHeight();
+	addEventListener("resize", updateHeight);
+});
+
+onUnmounted(() => {
+	removeEventListener("resize", updateHeight);
 });
 </script>
 

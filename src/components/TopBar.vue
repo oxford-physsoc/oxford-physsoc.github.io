@@ -9,7 +9,8 @@ import YtImg from "@/assets/icons/youtube.svg";
 
 import { Pages } from "@/pages/page-list";
 
-import { ref, onMounted } from "vue";
+import { ref, onMounted, watch } from "vue";
+import { useRoute } from "vue-router";
 
 const props = defineProps<{
 	hidden?: boolean,
@@ -20,6 +21,12 @@ const maxLogoSize = ref(60);
 const maxTitleSize = ref(2.4);
 
 const showMobileTabList = ref(false);
+
+const route = useRoute();
+watch(route, () => {
+	showMobileTabList.value = false;
+});
+
 let getScroll: () => number;
 
 onMounted(() => {

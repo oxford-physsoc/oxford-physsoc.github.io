@@ -9,34 +9,36 @@ import YtImg from "@/assets/icons/youtube.svg";
 
 import { Pages } from "@/pages/page-list";
 
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
 const props = defineProps<{
 	hidden?: boolean,
 }>();
-
-const getScroll = (function() {
-	if (window.pageYOffset === undefined) {
-		const scrollElement = document.documentElement || document.body;
-		if (scrollElement) return () => scrollElement.scrollTop;
-		return () => 0;
-	}
-	return () => window.pageYOffset;
-}());
 
 const scroll = ref(0);
 const maxLogoSize = ref(60);
 const maxTitleSize = ref(2.4);
 
 const showMobileTabList = ref(false);
+let getScroll: () => number;
 
-addEventListener("scroll", () => scroll.value = getScroll());
-maxTitleSize.value = Math.max(Math.min(innerWidth / 300, 2.4), 1.5);
-maxLogoSize.value = Math.max(Math.min(innerWidth / 12, 60), 40);
-addEventListener("resize", () => {
+onMounted(() => {
+	getScroll = (function() {
+		if (window.pageYOffset === undefined) {
+			const scrollElement = document.documentElement || document.body;
+			if (scrollElement) return () => scrollElement.scrollTop;
+			return () => 0;
+		}
+		return () => window.pageYOffset;
+	}());
+	addEventListener("scroll", () => scroll.value = getScroll());
 	maxTitleSize.value = Math.max(Math.min(innerWidth / 300, 2.4), 1.5);
 	maxLogoSize.value = Math.max(Math.min(innerWidth / 12, 60), 40);
-	if (innerWidth > 680) showMobileTabList.value = false;
+	addEventListener("resize", () => {
+		maxTitleSize.value = Math.max(Math.min(innerWidth / 300, 2.4), 1.5);
+		maxLogoSize.value = Math.max(Math.min(innerWidth / 12, 60), 40);
+		if (innerWidth > 680) showMobileTabList.value = false;
+	});
 });
 </script>
 

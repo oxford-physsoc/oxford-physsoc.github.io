@@ -1,8 +1,9 @@
-import { createApp } from "vue";
-import router from "./router.ts";
+import { ViteSSG } from "vite-ssg";
+import { routes } from "./router.ts";
 import App from "./components/App.vue";
 import "./style.css";
 
-createApp(App)
-	.use(router)
-	.mount("#app");
+export const createApp = ViteSSG(
+	App,
+	{ routes },
+);

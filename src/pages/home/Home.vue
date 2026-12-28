@@ -7,11 +7,15 @@ import LogoTransparent from "@/assets/logo_transparent.png";
 import ClockGraphic from "./ClockGraphic.vue";
 import PeopleGraphic from "./PeopleGraphic.vue";
 
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
-const height = ref(`${Math.min(window.innerHeight, window.innerWidth * 0.5625)}px`);
-window.addEventListener("resize", () => {
+const height = ref("0px");
+
+onMounted(() => {
 	height.value = `${Math.min(window.innerHeight, window.innerWidth * 0.5625)}px`;
+	addEventListener("resize", () => {
+		height.value = `${Math.min(window.innerHeight, window.innerWidth * 0.5625)}px`;
+	});
 });
 </script>
 
@@ -29,18 +33,18 @@ window.addEventListener("resize", () => {
 				:src="LogoTransparent"
 			>
 			<div class="c-pages-button-list">
-				<a
+				<RouterLink
 					class="button"
-					href="/join/"
+					to="/join/"
 				>
 					Join us!
-				</a>
-				<a
+				</RouterLink>
+				<RouterLink
 					class="button"
-					href="/events/"
+					to="/events/"
 				>
 					Events
-				</a>
+				</RouterLink>
 				<a
 					class="button"
 					href="https://www.redbubble.com/people/oxford-physsoc/shop"

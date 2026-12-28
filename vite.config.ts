@@ -1,3 +1,5 @@
+/// <reference types="vite-ssg" />
+
 import { resolve } from "path";
 import VueRouter from "vue-router/vite";
 
@@ -15,13 +17,14 @@ export default defineConfig({
 		eslint(),
 		checker({ typescript: true }),
 	],
-	base: "./",
+	base: "/",
 	resolve: {
 		alias: {
 			"@": resolve(__dirname, "./src")
 		},
 		tsconfigPaths: true,
 	},
-	build: {
-	}
+	ssgOptions: {
+		dirStyle: "nested",
+	},
 });

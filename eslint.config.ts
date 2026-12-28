@@ -16,7 +16,10 @@ export default defineConfig([
 			tseslint.configs.stylistic
 		],
 		languageOptions: {
-			globals: globals.browser,
+			globals: {
+				...globals.browser,
+				"definePage": "readonly",
+			}
 		},
 		rules: {
 			"@typescript-eslint/no-unsafe-assignment": "off",

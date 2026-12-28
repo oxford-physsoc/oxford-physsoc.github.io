@@ -8,11 +8,12 @@ import Photo404 from "@/assets/backgrounds/background-404.png";
 	<Heading
 		:style="{
 			backgroundImage: `url('${Photo404}')`,
-			minHeight: '20vw',
+			minHeight: 'calc(60px + 25vh)',
+			backgroundSize: 'auto 100%',
 		}"
 	/>
 	<div class="c-content-card">
-		<span>404 Page not found</span>
-		<span>Just like experimental evidence for String Theory</span>
+		<h1>404 Page not found</h1>
+		<h1>Just like experimental evidence for String Theory</h1>
 	</div>
 </template>
